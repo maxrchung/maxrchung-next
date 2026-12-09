@@ -55,6 +55,10 @@ const blogConfigs: BlogConfigs = {
     time: "19 August 2025",
     source: "contentful",
   },
+  "26": {
+    title: "I moved more stuff to Railway and saved another $20",
+    time: "08 December 2026",
+  },
 };
 
 export default blogConfigs;

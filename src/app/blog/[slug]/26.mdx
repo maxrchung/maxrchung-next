@@ -1,0 +1,127 @@
+import s3 from "@/s3";
+
+Probably more to be honest.
+
+It's been a while since my last post, where I initially moved some things to
+Railway. The setup was pretty good, where I had backend services and databases
+on Railway, frontend services on AWS Amplify, domain management in AWS Route 53.
+This works great, but I've been thinking more and more over the months about
+consolidating things even further. It's maybe mostly an organization thing,
+where I just want to see all my projects in one dashboard, but as I realized,
+it's something of a cost thing too.
+
+What kind of spurred all of this off was I wanted to buy a domain. I've always
+been semi-obsessed with my name, so if I could own a plain "max" domain, I
+thought that would be cool. I started browsing to look for some options. I think
+expectedly, a lot of common ones were either taken or very very expensive. But
+there were some pretty good candidates.
+
+<img src={s3("26/ham.jpeg")} />
+
+Eventually I settled on [max.rodeo](https://max.rodeo). Maybe it wasn't the most
+perfect of fits. I honestly have no interest in rodeo shows, cowboys, horses
+that kind of thing, but this could be step 1 of getting into that. I chose this
+one because I thought it was easy to sound out in your head and kind of gives
+this idea of a chaotic ruckus of things thrown together.
+
+I'm not planning to replace [maxrchung.com](https://maxrchung.com) with it. I
+think keeping my namesake as my personal site seems right to me. But my idea was
+to turn [max.rodeo](https://max.rodeo) into the new landing page for my side
+projects. Something like [pzl.max.rodeo](https://pzl.max.rodeo) I feel looks
+better than say [pzl.maxrchung.com](https://pzl.maxrchung.com).
+
+But then my frugality side was kicking in and I was looking at pricing. Route 53
+wasn't bad for convenience to work with AWS, but it can be more expensive and
+has some markup. For example, to renew chng.mx, I spent something like $80 this
+year. max.rodeo would cost me something like $100 upfront then $15 to renew
+after. maxrchung.com costs about $15 per year.
+
+As I did my research, all roads started leading to Cloudflare. Their domain
+management is at no extra cost, and comparing the differences were quite
+massive. For example, chng.mx was reduced to $30 or so per year. max.rodeo was
+$80 initial and $10 after. Even .coms were reduced to about $10 per year.
+
+<img src={s3("26/2500.jpeg")} />
+
+But I hate spreading my infrastructure thin like this so I didn't want to just
+migrate domains to Cloudflare. I want to consolidate, so the next question was -
+can we move everything off of AWS then? Ultimately, the answer is yes, but it
+would take some significant effort. Honestly if it was the same time last year,
+I don't think I could have done it.
+
+Moving Amplify projects should be fairly easy. Although Railway is marketed I
+think as a backend platform, it can support frontend deployments. Railpack
+(Railway's build system) has support for SPAs, where it automatically detects
+configurations, handles routing, all with pretty much zero involvement. Maybe
+this has been around for a while but it wasn't obvious to me and buried in docs.
+The second was the new support for CDN. This allows for sites to be served on
+edge networks, via I think a Fastly partnership. It'll globalize the projects
+and save on some bandwidth.
+
+What was more daunting was the migration of AWS specific services. For example,
+[retro.max.rodeo](https://retro.max.rodeo) and
+[step.max.rodeo](https://step.max.rodeo) use DyanmoDB, and that's not something
+that could move. I also have a few projects using S3, including assets for this
+very website.
+
+There's also moving domains out of AWS itself and into Cloudflare, though that's
+fairly straightforward. Note, Railway does have its own domain management, but
+the really annoying part of this is that it doesn't accept domain transfers into
+it. You can only buy new domains.
+
+I'd say last year, it would not be worth my time/effort to try and migrate
+all this. But in the past few months, I decided to invest in an AI subscription,
+and that's made all of this much much easier. Man, I hate to say it and lose
+some sense of my engineering philosophy or spirituality or whatever, but AI is
+the future. What it can do is insane and would have taken me forever.
+
+Out of all possible subscriptions, I chose Google/Gemini/Antigravity. On the
+surface coding level, it's probably not as good as Claude or Codex, but I'm a
+consolidation kind of person, and I think the extra benefits of Google
+integration are really appealing to me. I've started replacing all my Alexa
+devices with Google ones, and I'm likely switching to a Pixel at some point.
+Maybe even get a Googlebook?
+
+<img src={s3("26/5cats.jpeg")} />
+
+But yeah, the hard parts I kind of left to AI to help figure out. For example,
+to get out of DynamoDB, I had it rewrite all my data fetching logic to work with
+Postgres instead, and also migrate the data to Railway's Postgres. I even got it
+to fix a few longstanding issues in my Railway projects while I was at it.
+
+In particular, [thrustin.max.rodeo](https://thrustin.max.rodeo) and
+[functional-vote.max.rodeo](https://functional-vote.max.rodeo) had a problem
+where the services never went to sleep. Something was causing the service/db to
+stay connected. In one case, AI just reworked some configurations and allowed
+connection pools to go to zero. In another case, it rewrote some Mongo setup logic to open and close more gracefully. Changing these save probably a dollar or two of usage per month, so not bad (although it doesn't matter since I'm well under the $5 per month Hobby plan usage anyways but whatever).
+
+S3 buckets I've had a long standing issue with. For a while now, Railway has supported buckets, but the huge asterisk her is that it doesn't support public buckets. That's the only kind of buckets I use, for assets on this site for example. It's not my preference, but eventually I decided to live with this limitation by creating a small [presigner service](https://github.com/maxrchung/presigner). All it does is redirect to presigned GET URLs. It's not great to be honest. You can see some cold start lag for image loading. But it's probably good enough for my use cases.
+
+Finally, I had to move all my domains. I chose Cloudflare since it has zero
+extra costs and seems to be pretty hyped right now in terms infra/platform
+support. I'm going to be honest though, I don't really like Cloudflare, because
+I'm kind of stupid. The thing with Cloudflare, AWS, GCP, etc. is that they have
+a billion configurations that you can't possibly know about at a glance, and
+it's just too excessive for me.
+
+I'm not blaming them, if you want absolute control to configure every aspect of the service, sure that's what they can do. But it's overwhelming for a hobby developer like me that just wants a reasonable default and move on. For example, there are so many random side toggles to enable in submenus that I'd never know about unless I was poking around. Like 5 different bot protection configurations that I don't even know works without orange cloud. Which I don't enable because I'm using Railway's CDN and could cause some conflicts.
+
+<img src={s3("26/think.gif")} />
+
+So now everything is mostly in Railway, with just domains/emails in Cloudflare. In terms of next changes, it's kind of up to Railway. If they ever support domain transfers into Railway, I'll switch my domains to them. It's worth some extra costs to keep everything in one dashboard. If Railway also support public buckets, I'll also rework my projects to use that.
+
+But down the line, I may try a GCP setup. I don't like the complicated nature of large IaaS, but the Google AI Pro plan I'm on gives $10 of monthly credit for GCP. Maybe I could figure something out like a VPS with Coolify that allows deployments of everything I could imagine. Maybe pair that with Cloudflare to actually use orange cloud.
+
+I don't know. I like Railway, despite its recent security breaches and drama. There's nothing that's as really easy or cheap or familiar to use with (mostly) everything I need: scale to zero, databases, buckets, push deployments, static frontends, CDN, caching, etc. So for now, I'll probably stick to Railway and just see what happens.
+
+Ok so, what am I doing now?
+
+I'm working on a few small things. With AI helping now, I have a few things that I can more easily explore. Mainly I want to actually put stuff on my domains. [max.rodeo](https://max.rodeo) has a landing page now with some cool effects. [supermaxme.com](https://supermaxme.com) is a foobar2000 inspired music player for MAX 300 (Super-Max-Me Mix). I'm currently working on making a link shortener (probably) for [chng.mx](https://chng.mx).
+
+After that I'm not sure but I can probably put my subscription to more use. I want to work on a game project probably. I'm not sure exactly what though.
+
+That's it for now. See you next year.
+
+Cat.
+
+<img src={s3("26/IMG_3266.jpg")} />

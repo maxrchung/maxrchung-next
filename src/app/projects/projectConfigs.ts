@@ -485,8 +485,21 @@ export const projectConfigs: ProjectConfigs = {
     end: "Nov 9 2026",
     thumbnail: s3("heroes/thumbnail.png"),
     description: "Heroes of the Storm reference site"
+  },
+  maxrodeo: {
+    title: "max.rodeo",
+    start: "Nov 1 2026",
+    end: "Dec 1 2026",
+    thumbnail: "https://max.rodeo/favicon.svg",
+    description: "Landing page for my web projects"
+  },
+  supermaxme: {
+    title: "supermaxme",
+    start: "Nov 2 2026",
+    end: "Dec 2 2026",
+    thumbnail: "https://supermaxme.com/supermaxme.png",
+    description: "MAX 300 (Super-Max-Me Mix)"
   }
-
 };
 
 export default projectConfigs;

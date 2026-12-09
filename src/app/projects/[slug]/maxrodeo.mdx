@@ -1,0 +1,27 @@
+- Made by: Max Chung
+- Made with: TypeScript, Bun
+- Repository:
+  [https://github.com/maxrchung/max.rodeo](https://github.com/maxrchung/max.rodeo)
+- Website: [https://max.rodeo](https://max.rodeo)
+
+[max.rodeo](https://max.rodeo) is the new domain for my web projects. I've
+always wanted to have a "max" domain, and after searching for something that
+wouldn't break the bank, I settled for .rodeo. I'm not really into rodeo shows,
+cowboys, or the such, but I think it gives a feeling of a chaotic ruckus of
+things and is easy to sound out.
+
+For this project, I made it with Bun and Hono. Originally it was an SSR page,
+but that started eating into my Railway cost. I think because there's so many
+random pings to the server that it wakes it up constantly so it can't stay
+asleep. So I changed it to SSG after some refactoring.
+
+I think it has to stay SSR or SSG because of how I want the site to build. How I
+have it set up is is I have a daily Railway cron service to redeploy the
+project. When the project initially starts up, it does a fetch for my public
+repositories and gets the links that are *.max.rodeo, e.g.
+[pzl.max.rodeo](https://pzl.max.rodeo) and
+[retro.max.rodeo](https://retro.max.rodeo).
+
+The actual landing page has some small unique effects I threw together. Some
+slightly disconcerting 3D scaling effect of the text. And some interesting hover
+link interactions.
