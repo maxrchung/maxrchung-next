@@ -499,6 +499,13 @@ export const projectConfigs: ProjectConfigs = {
     end: "Dec 2 2026",
     thumbnail: "https://supermaxme.com/supermaxme.png",
     description: "MAX 300 (Super-Max-Me Mix)"
+  },
+  chngmx: {
+    title: "chng.mx",
+    start: "December 5 2026",
+    end: "December 10 2026",
+    thumbnail: "https://chng.mx/favicon.svg",
+    description: "Hola. This is a link shortener."
   }
 };
 
